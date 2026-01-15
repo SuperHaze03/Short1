@@ -1,26 +1,27 @@
 module.exports = {
-    // Environment untuk testing (browser-like)
+    // Test environment
     testEnvironment: 'jsdom',
     
-    // Pattern file test yang akan dijalankan
+    // Test file patterns
     testMatch: [
         '**/tests/**/*.test.js',
         '**/day3-testing/**/*.test.js'
     ],
     
-    // Setup coverage (laporan seberapa banyak kode yang di-test)
+    // Coverage configuration
     collectCoverage: true,
     coverageDirectory: 'coverage',
-    coverageReporters: ['text', 'html'],
+    coverageReporters: ['text', 'lcov', 'html'],
     
-    // File mana saja yang akan di-cover
+    // Files to collect coverage from
     collectCoverageFrom: [
-        'src/**/*.js',
-        '!src/**/*.test.js',
+        'day1-basic-structure/**/*.js',
+        'day2-requirements-design/**/*.js',
+        '!**/*.test.js',
         '!**/node_modules/**'
     ],
     
-    // Target coverage minimum
+    // Coverage thresholds
     coverageThreshold: {
         global: {
             branches: 70,
@@ -30,9 +31,12 @@ module.exports = {
         }
     },
     
-    // Output yang detail untuk pembelajaran
+    // Setup files
+    setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
+    
+    // Verbose output for learning
     verbose: true,
     
-    // Clear mocks antar test
+    // Clear mocks between tests
     clearMocks: true
 };
